@@ -3,6 +3,12 @@
 All notable changes to `janzeer-sdk` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [SemVer](https://semver.org/).
 
+## [0.1.14] — 2026-12-10
+
+Verified against node **0.1.16** (REST envelope 1.1.0 / protocol 3.4.0). No library change.
+
+- Docs only: the README describes the network as a permissionless Layer-1, and the Arabic guide on sending transactions uses «المدقّق» for "validator", as the official documents now do.
+
 ## [0.1.13] — 2026-12-06
 
 Verified against node **0.1.16** (REST envelope 1.1.0 / protocol 3.4.0). No library change.

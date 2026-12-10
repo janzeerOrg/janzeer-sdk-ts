@@ -35,7 +35,7 @@ const tx = acct.signTx(TxBuilder.transfer({ from: acct.address, to, amount: '1.2
 | transfer | ‏≥ `MIN_FEE` (0.01) | المبلغ ‏≥ `MIN_TRANSFER` (0.1) ما لم توجد مذكرة؛ المذكرة ‏≤ 256 بايت UTF-8 |
 | registerValidator | ‏تساوي تمامًا `VALIDATOR_FEE` (3) | إيداع يساوي تمامًا `VALIDATOR_DEPOSIT` (2000)، **غير قابل للاسترداد** |
 | exitValidator | ‏≥ 0.01 | — |
-| token.create | ‏تساوي تمامًا `TOKEN_CREATE_FEE` (5) | يجب أن يكون المرسل محفظة مُصادِق |
+| token.create | ‏تساوي تمامًا `TOKEN_CREATE_FEE` (5) | يجب أن يكون المرسل محفظة مدقّق |
 | token.mint / burn / setCap / transfer | ‏≥ 0.01 | mint/burn/setCap للمُصدِر فقط |
 
 يملأ `TxBuilder` الرسم الافتراضي ويرفض محليًا أي شيء سترفضه العقدة لهذه الأسباب، فتحصل على `RangeError` مع رسالة واضحة بدلًا من خطأ 400. تُرجع الدالة `rpc.estimateFee(kind)` الأرقام نفسها من العقدة (`rule: "minimum" | "exact"`). لا توجد سوق رسوم.
@@ -62,7 +62,7 @@ TxBuilder.transfer({ from, to, amount: '1.25', data: 'invoice 42', nonce, fee: '
 
 `data` مذكرة اختيارية (≤ 256 بايت). مع وجود مذكرة قد يكون المبلغ أقل من 0.1، وحتى `'0'`، مما يجعل التحويل ملاحظة رخيصة على السلسلة.
 
-## تسجيل المُصادِق وخروجه
+## تسجيل المدقّق وخروجه
 
 ```ts
 const validatorKey = (await client.info()).nodeKey;              // the node's public key
@@ -70,7 +70,7 @@ TxBuilder.registerValidator({ from, validatorKey, nonce });       // fee 3, depo
 TxBuilder.exitValidator({ from, validatorKey, nonce: nonce + 1 }); // removed at the next epoch
 ```
 
-تصبح المحفظة التي تسجّل عقدةً هي *محفظة المُصادِق* الخاصة بها (تذهب المكافآت إليها؛ وهي وحدها التي يمكنها إنشاء الرموز).
+تصبح المحفظة التي تسجّل عقدةً هي *محفظة المدقّق* الخاصة بها (تذهب المكافآت إليها؛ وهي وحدها التي يمكنها إنشاء الرموز).
 
 ## الرموز (JZT-1)
 
