@@ -1,0 +1,12 @@
+{
+  "name": "janzeer-discord-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "tsx bot.ts"
+  },
+  "dependencies": {
+    "discord.js": "^14.18.0",
+    "janzeer-sdk": "file:../.."
+  }
+}
