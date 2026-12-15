@@ -16,5 +16,6 @@
     "paths": { "janzeer-sdk": ["./src/index.ts"], "janzeer-sdk/*": ["./src/*"] },
     "noEmit": true
   },
-  "include": ["src", "test", "examples"]
+  "include": ["src", "test", "examples"],
+  "exclude": ["examples/discord-bot"]
 }
