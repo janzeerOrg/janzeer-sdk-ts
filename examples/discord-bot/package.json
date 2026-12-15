@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "discord.js": "^14.0.0",
+    "dotenv": "^16.0.0",
+    "janzeer-sdk": "^0.1.13",
+    "ws": "^8.18.0"
+  },
+  "description": "Read-only Discord bot for the Janzeer blockchain: /block, /balance, /tx, /watch (janzeer-sdk example).",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "name": "janzeer-discord-bot",
+  "private": true,
+  "scripts": {
+    "start": "tsx bot.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
