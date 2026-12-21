@@ -26,6 +26,14 @@ describe('amounts', () => {
     expect(parseJnz('1,234.5 JNZ')).toBe('1234.5');
     expect(() => parseJnz('abc')).toThrow(RangeError);
   });
+  it('formatJnz refuses a negative or fractional precision', () => {
+    for (const value of ['1.2', '1.20', '1.234', '1.23400000']) {
+      for (const bad of [-1, -2, -8, 1.5, Number.NaN]) expect(() => formatJnz(value, { decimals: bad })).toThrow(RangeError);
+      expect(formatJnz(value, { decimals: 0 })).toBe('1 JNZ');
+      expect(formatJnz(value, { decimals: 1 })).toBe('1.2 JNZ');
+    }
+    expect(formatJnz('1.2', { decimals: 3 })).toBe(formatJnz('1.20', { decimals: 3 }));
+  });
   it('validation and arithmetic', () => {
     expect(isValidAmount('0.00000001')).toBe(true);
     expect(isValidAmount('0.000000001')).toBe(false);

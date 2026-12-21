@@ -3,6 +3,13 @@
 All notable changes to `janzeer-sdk` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [SemVer](https://semver.org/).
 
+## [0.1.15] — 2026-12-21
+
+Verified against node **0.1.16** (REST envelope 1.1.0 / protocol 3.4.0).
+
+- **Fixed: `formatJnz` with a negative `decimals`.** A negative value cut digits from the end of the input, so `formatJnz('1.2', { decimals: -1 })` printed `1 JNZ` while `'1.20'` printed `1.2 JNZ`. It now throws `RangeError` for a negative or non-integer `decimals`; `0` still gives whole coins. Display only: no amount that is signed or sent was affected. Found through a report against the Python SDK, which had the same flaw.
+- **Discord bot example.** `examples/discord-bot/` is a read-only bot with five commands. By an outside contributor (#13).
+
 ## [0.1.14] — 2026-12-10
 
 Verified against node **0.1.16** (REST envelope 1.1.0 / protocol 3.4.0). No library change.

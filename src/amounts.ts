@@ -56,7 +56,7 @@ export function fromScaledLong(scaled: bigint | number | string): string {
 }
 
 export interface FormatOptions {
-  /** fractional digits to keep (default {@link DECIMALS}); trailing zeros are trimmed unless `trim: false` */
+  /** fractional digits to keep, an integer of 0 or more (default {@link DECIMALS}; anything else throws `RangeError`); trailing zeros are trimmed unless `trim: false` */
   decimals?: number;
   /** trim trailing zeros and a dangling `.` (default `true`) */
   trim?: boolean;
@@ -69,6 +69,8 @@ export interface FormatOptions {
 /** Human-readable JNZ amount: `formatJnz("1.50000000")` → `"1.5 JNZ"`, `formatJnz("1234.5", { group: true, ticker: false })` → `"1,234.5"`. Truncates (never rounds) beyond `decimals`. */
 export function formatJnz(amount: AmountLike, opts: FormatOptions = {}): string {
   const { decimals = DECIMALS, trim = true, ticker = true, group = false } = opts;
+  // a negative count would make slice() cut from the END of the input, so "1.2" and "1.20" would print differently
+  if (!Number.isInteger(decimals) || decimals < 0) throw new RangeError(`decimals must be an integer of 0 or more, got ${decimals}`);
   const s = normalizeAmount(amount);
   const neg = s.startsWith('-');
   let [int = '0', frac = ''] = (neg ? s.slice(1) : s).split('.');
