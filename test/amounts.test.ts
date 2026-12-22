@@ -46,3 +46,26 @@ describe('amounts', () => {
     expect(subAmounts('100', '1.26')).toBe('98.74000000');
   });
 });
+
+// ---- shared conformance vectors: every SDK prints exactly these strings ----
+import { readFileSync } from 'node:fs';
+
+const FV = JSON.parse(readFileSync(new URL('./vectors/amount-format-vectors.json', import.meta.url), 'utf8'));
+
+describe('amount-format vectors', () => {
+  for (const c of FV.format) {
+    const { amount, expected, ...opts } = c;
+    it(`formatJnz(${JSON.stringify(amount)}, ${JSON.stringify(opts)}) = ${JSON.stringify(expected)}`, () => {
+      expect(formatJnz(amount, opts)).toBe(expected);
+    });
+  }
+  it('rejects what is not an amount', () => {
+    for (const a of FV.rejectedAmounts) expect(() => formatJnz(a), JSON.stringify(a)).toThrow();
+  });
+  it('rejects a negative number of decimals', () => {
+    for (const d of FV.rejectedDecimals) expect(() => formatJnz('1.5', { decimals: d })).toThrow(RangeError);
+  });
+  it('parseJnz', () => {
+    for (const c of FV.parse) expect(parseJnz(c.input), c.input).toBe(c.expected);
+  });
+});

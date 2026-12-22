@@ -75,10 +75,12 @@ export function formatJnz(amount: AmountLike, opts: FormatOptions = {}): string 
   const neg = s.startsWith('-');
   let [int = '0', frac = ''] = (neg ? s.slice(1) : s).split('.');
   frac = frac.slice(0, decimals);
+  // what is left after the cut is zero: "-0 JNZ" is not an amount anyone has
+  const shownNeg = neg && /[1-9]/.test(int + frac);
   if (trim) frac = frac.replace(/0+$/, '');
   else if (frac.length < decimals) frac = frac.padEnd(decimals, '0');
   if (group) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  const out = `${neg ? '-' : ''}${int}${frac ? '.' + frac : ''}`;
+  const out = `${shownNeg ? '-' : ''}${int}${frac ? '.' + frac : ''}`;
   return ticker ? `${out} ${TICKER}` : out;
 }
 
